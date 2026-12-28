@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex, follow">
+  <title>Numio Arcade</title>
+  <link rel="icon" href="numio-mark.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <a class="brand" href="game.html"><img src="numio-mark.jpg" alt=""><span>NUMIO <small>ARCADE</small></span></a>
+      <div class="top-actions">
+        <select id="lang" aria-label="Sprog">
+          <option value="da">Dansk</option>
+          <option value="de">Deutsch</option>
+          <option value="en">English</option>
+        </select>
+        <button type="button" id="soundBtn" class="quiet"></button>
+        <button type="button" id="fullBtn" class="quiet"></button>
+        <a class="quiet" id="backLink" href="index.html"></a>
+      </div>
+    </header>
+    <main id="app"></main>
+  </div>
+  <script type="module" src="game-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "numio-game-mode",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Isolated Numio Game Mode staging. Not production.",
+  "scripts": {
+    "start": "node server/game-server.mjs",
+    "test": "node tests/parabola.test.mjs && node tests/engine.test.mjs && node tests/games.test.mjs && node tests/number-grid.test.mjs && node tests/rocket-rush.test.mjs && node tests/security.test.mjs",
+    "test:load": "node tests/load-30.mjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.23.4"
+  }
+}

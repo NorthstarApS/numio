@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import { addPlayer, advanceSession, createSession, publicSession, removePlayer, startSession, submitAnswer } from "../board/games/engine.js";
+import { listGames } from "../board/games/registry.js";
+
+assert.equal(listGames().length, 4);
+const session = createSession({ code: "TEST1", teacherToken: "tok", settings: { gameId: "curve-lab", level: 1, rounds: 2, mode: "classroom" } });
+addPlayer(session, { id: "p1", name: "Ada", reconnectToken: "r1" });
+addPlayer(session, { id: "p9", name: "Temp", reconnectToken: "r9" });
+removePlayer(session, "p9");
+assert.equal(session.players.length, 1);
+const again = addPlayer(session, { id: "p1", name: "Ada", reconnectToken: "r1" });
+assert.equal(again.id, "p1");
+assert.equal(session.players.length, 1);
+startSession(session);
+assert.equal(publicSession(session).round.public.choices.length, 4);
+assert.equal(publicSession(session).round.answer, undefined);
+const round = session.rounds[0];
+const miss = submitAnswer(session, "p1", { a: 9, h: 9, k: 9 }, "da");
+assert.equal(miss.correct, false);
+assert.equal(session.players[0].score, 0);
+const first = submitAnswer(session, "p1", round.answer, "da");
+const second = submitAnswer(session, "p1", { a: 0, h: 0, k: 0 }, "da");
+assert.equal(first.correct, true);
+assert.equal(second.correct, true);
+assert.equal(session.players[0].score, 100);
+advanceSession(session);
+assert.equal(session.roundIndex, 1);
+advanceSession(session);
+assert.equal(session.phase, "finished");
+
+const sprint = createSession({ code: "TEST2", teacherToken: "tok", settings: { gameId: "number-sprint", level: 1, rounds: 1, mode: "single" } });
+addPlayer(sprint, { id: "p2", name: "Bo", reconnectToken: "r2" });
+startSession(sprint);
+const ok = submitAnswer(sprint, "p2", { value: sprint.rounds[0].answer }, "en");
+assert.equal(ok.correct, true);
+assert.equal(publicSession(session).round.answer, undefined);
+assert.equal(JSON.stringify(publicSession(session)).includes("teacherToken"), false);
+
+const timed = createSession({ code: "TEST3", teacherToken: "tok", settings: { gameId: "number-sprint", level: 1, rounds: 1, secondsPerRound: 1, mode: "single" } });
+addPlayer(timed, { id: "p3", name: "Cia", reconnectToken: "r3" });
+startSession(timed);
+timed.roundStartedAt = Date.now() - 2000;
+assert.throws(() => submitAnswer(timed, "p3", { value: timed.rounds[0].answer }, "da"), /time-up/);
+console.log("engine ok");
